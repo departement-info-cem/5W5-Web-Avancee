@@ -4,11 +4,13 @@ hide_table_of_contents: true
 sidebar_class_name: remise-tp3-devops
 ---
 
-# Déploiement 🌐
+# Déploiement et révision 🌐
 
 - Changement de BD pour Supabase
 - Docker
 - Déploiement
+- Présentation du formatif
+- Révision de la matière avant l'examen
 
 ## Info
 
@@ -17,6 +19,11 @@ sidebar_class_name: remise-tp3-devops
 - [Docker](/info/Docker)
 - [Déploiement Render](/info/Render)
 
+## Présentation du formatif
 
-# Présentation du formatif
+## Révision de la matière
+
+- Animations
+- BackgroundService
+- Mocks
 
