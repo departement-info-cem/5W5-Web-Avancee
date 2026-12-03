@@ -249,7 +249,7 @@ Voici donc notre nouvelle méthode d'animation qui contient cette option en plus
 const animer = async (elementId:string, keyframes: Keyframe[], durationMS:number, garderLesValeursFinales:boolean = false) => {
   const element = document.getElementById(elementId);
 
-  let animation = element?.animate(keyframes, { duration: durationMS, fill: garderLesValeursFinales ? 'forwards' : 'none' } });
+  let animation = element?.animate(keyframes, { duration: durationMS, fill: garderLesValeursFinales ? 'forwards' : 'none' });
   await animation?.finished;
 };
 ```
