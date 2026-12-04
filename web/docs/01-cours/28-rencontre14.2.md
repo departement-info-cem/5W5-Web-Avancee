@@ -9,10 +9,7 @@ hide_table_of_contents: true
 - Animations
 - Tests unitaires avec Mock
 
-🚧 À venir!
-<!-- TODO: Ajouter un lien vers le nouveau formatif
-[🔗Formatif](https://github.com/CEM-420-5W5/Final_Formatif_A24)
--->
+[🔗Final_Formatif_A26.zip](https://github.com/user-attachments/files/35880392/Final_Formatif_A26.zip)
 
 :::info
 Le cours précédent (14.1) a été annulé
