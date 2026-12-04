@@ -288,5 +288,39 @@ Les animations peuvent rapidement devenir complexes! Elles peuvent contenir des 
 Dans ce cours, l'animation la plus complexe à réaliser est celle de l'attaque d'une carte qui doit simplement avancer et reculer. Elle peut être rendu plus complexe pour être plus jolie en utilisant de nombreux keyframes et des courbes d'interpolation, mais l'évaluation se limite à voir la carte faire un mouvement vers l'avant et retourner où elle était. ATTENTION, les cartes de l'aversaire doivent faire le mouvement mirroir.
 :::
 
+## Jouer des séquences d'animations
+
+Une après l'autre, sur le même élément
+
+```ts
+// On fait une première animation
+await animer(`monId`, scaleKeyframes, 1500);
+// On en fait une autre ensuite
+await animer(`monId`, flipKeyframes, 1000);
+```
+
+Deux animations en parallèle
+
+```ts
+// On fait une première animation, mais on n'attend PAS
+animer(`monId`, scaleKeyframes, 1500);
+// On fait une animation sur un autre élément qui commence en même temps (Dans ce cas, la deuxième animation termine avant la première car la deuxième dure 1 seconde et la première en dure 1.5)
+await animer(`autreId`, flipKeyframes, 1000);
+```
+
+
+## Attendre
+
+Il y a déjà des exemples dans le TP, mais voici un rappel de comment on peut simplement attendre pour un délai. C'est pratique pour jouer des animations avec un décalage entre elles.
+
+```ts
+// On n'attend PAS la première animation au complet
+animer(`monId`, scaleKeyframes, 1500);
+// On attend un peu avant de partir la prochaine
+await new Promise(resolve => setTimeout(resolve, 500)); // Pause de 500 millisecondes (0.5s)
+// Ce n'est pas important si on attend ou pas pour celle là (ça dépend de ce que l'on fait après)
+await animer(`autreId`, flipKeyframes, 1000);
+```
+
 
 Vous pouvez voir de nombreux autres exemples sur ce [repo](https://github.com/CEM-420-5W5/animations-info).
