@@ -110,11 +110,6 @@ Avant de continuer, il faut avoir générer un fichier **Docker** qui existe dan
 
 ## Configurer notre application React
 
-### Ajouter des variable d'environnement
-```powershell
-ng generate environments
-```
-
 ### Creer une variable pour l'url serveur
 - Ajouter un fichier avec un nom comme api-config.ts à votre projet
 - Dans ce fichier écrivez ceci (Il va falloir adapter selon vos véritables adresses)
