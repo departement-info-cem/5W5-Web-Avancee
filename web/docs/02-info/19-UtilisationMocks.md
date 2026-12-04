@@ -148,14 +148,17 @@ User.FindFirstValue(ClaimTypes.NameIdentifier)
 Faire une propriété pouvant être mockée dans notre contrôleur
 
 ```csharp
-Public virtual string UserId { get { return User.FindFirstValue(ClaimTypes.NameIdentifier)!; } }
+public virtual string UserId { get { return User.FindFirstValue(ClaimTypes.NameIdentifier)!; } }
 ```
 
 ### Étape 2
 Faire un mock dans nos tests du contrôleur utilisant le vrai code
 
 ```csharp
-Mock<TripsController> tripsControllerMock = new Mock<TripsController>() { CallBase = true };
+Mock<ServiceUn> mockService1 = new Mock<ServiceUn>();
+Mock<ServiceDeux> mockService2 = new Mock<ServiceDeux>();
+// Il faut fournir les services au Mock du contrôleur pour qu'il les utilise pour construire l'objet mocké
+Mock<TripsController> tripsControllerMock = new Mock<TripsController>(mockService1.Object, mockService2.Object) { CallBase = true };
 ```
 
 ### Étape 3
