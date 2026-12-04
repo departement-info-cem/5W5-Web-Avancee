@@ -47,7 +47,7 @@ On **ÉVITE GÉNÉRALEMENT de mocker l'objet que l'on teste!** On veut mocker se
 - Méthodes
 
 ```csharp
-    mock.Setup(foo => foo.DoSomething("ping")).Returns(true);
+mock.Setup(foo => foo.DoSomething("ping")).Returns(true);
 ```
 
 - Propriétés
@@ -112,10 +112,10 @@ tripsServiceMock.Setup(s => s.Delete(It.IsAny<int>())).Verifiable();
 ### La méthode Callback
 Permet d’exécuter du code lorsque la méthode est appelée
 Exemple, simuler une suppression
-Le callback enlève un élément de la liste
+Le callback enlève un élément de la liste ce qui permet de garder la liste à jour pendant notre test
 
 ```csharp
-tripsServiceMock.Setup(s => s.Delete(It.IsAny<int>())).Callback((int id) =>
+tripsServiceMock.Setup(s => s.Delete(It.IsAny<Trip>())).Callback((Trip trip) =>
 {
     allTrips.Remove(trip);
 }).Verifiable();
@@ -129,14 +129,14 @@ La propriété .Object contient l’objet de référence qu’on peut utiliser c
 tripsServiceMock.Object.Delete(1);
 ```
 
-Appel la configuration qu’on a fait
+Appel la configuration qu’on a fait avec le Setup (Le mock retourne simplement default et ne fait rien sinon)
 
 ```csharp
 tripsControllerMock.Object.Delete()
 ```
 
-Appel la vrai action Delete de notre contrôleur **SI** on avait utilisé l’option **Callbase** lors de la création
-
+Comme c'est un mock de contrôleur, on appel la vrai action Delete de notre contrôleur **SI** on avait utilisé l’option **Callbase** lors de la création.
+(On utilise seulement le mock pour le contrôleur pour simplifier l'obtention du UserId)
 
 ## Comment faire si une action contient le code suivant?
 
