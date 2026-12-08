@@ -83,7 +83,7 @@ Attention, vous avez 2 fichiers appsettings à modifier (MVC + WebAPI)
 </Row>
 
 ## Configurer Entity Framework
-- Installer le package Nuget dernière version de 8.0.X (Npgsql.EntityFrameworkCore.PostgreSQL)
+- Installer le package Nuget dernière version de 10.0.X (Npgsql.EntityFrameworkCore.PostgreSQL)
 <Row>
   <Column size="8">
     ![Creer le projet](/img/infos/Supabase/supa9.png)
